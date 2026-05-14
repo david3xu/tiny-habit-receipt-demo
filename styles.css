@@ -1,0 +1,234 @@
+:root {
+  --ink: #22211f;
+  --paper: #fffaf0;
+  --paper-shadow: rgba(34, 33, 31, 0.2);
+  --accent: #d26a2e;
+  --accent-deep: #87421a;
+  --mint: #d7f1d6;
+  --line: rgba(34, 33, 31, 0.14);
+  --bg-top: #f5d9ae;
+  --bg-bottom: #f1eee8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Avenir Next", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.55), transparent 30%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+.page-shell {
+  width: min(980px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+}
+
+.hero {
+  max-width: 38rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  margin: 1rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.panel {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+}
+
+.habit-form,
+.receipt-card {
+  border-radius: 24px;
+  backdrop-filter: blur(6px);
+}
+
+.habit-form {
+  padding: 1.4rem;
+  background: rgba(255, 249, 239, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 22px 40px -30px var(--paper-shadow);
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(34, 33, 31, 0.18);
+  border-radius: 14px;
+  font: inherit;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.input-row input:focus {
+  outline: 2px solid rgba(210, 106, 46, 0.22);
+  border-color: var(--accent);
+}
+
+.input-row button {
+  border: 0;
+  border-radius: 14px;
+  padding: 0.95rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff7f0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+  box-shadow: 0 14px 24px -18px rgba(135, 66, 26, 0.9);
+}
+
+.input-row button:hover {
+  transform: translateY(-1px);
+}
+
+.form-message {
+  min-height: 1.4rem;
+  margin: 0.8rem 0 0;
+  color: var(--accent-deep);
+}
+
+.receipt-card {
+  position: relative;
+  padding: 1.2rem 1.25rem 1.35rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0)),
+    repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 27px,
+      rgba(34, 33, 31, 0.055) 27px,
+      rgba(34, 33, 31, 0.055) 28px
+    ),
+    var(--paper);
+  border: 1px solid rgba(34, 33, 31, 0.1);
+  box-shadow:
+    0 28px 42px -30px rgba(34, 33, 31, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+}
+
+.receipt-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 18px;
+  background:
+    radial-gradient(circle at 9px -2px, transparent 8px, var(--bg-bottom) 8px);
+  background-size: 18px 18px;
+}
+
+.receipt-card.is-empty {
+  opacity: 0.84;
+}
+
+.receipt-topper,
+.receipt-row,
+.receipt-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.receipt-topper,
+.receipt-footer,
+.receipt-message {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.receipt-topper,
+.receipt-footer {
+  color: rgba(34, 33, 31, 0.62);
+}
+
+.receipt-body {
+  margin: 1.2rem 0 1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.receipt-row {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--line);
+  align-items: baseline;
+}
+
+.receipt-row span {
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: rgba(34, 33, 31, 0.62);
+}
+
+.receipt-row strong {
+  text-align: right;
+  font-size: 1rem;
+}
+
+.receipt-message {
+  margin: 0;
+  padding: 0.9rem 0.95rem;
+  border-radius: 14px;
+  color: #22432d;
+  background: var(--mint);
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 1.25rem, 42rem);
+    padding-top: 2rem;
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .input-row button {
+    width: 100%;
+  }
+}

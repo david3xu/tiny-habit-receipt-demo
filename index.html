@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiny Habit Receipt</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Tiny Habit Receipt</p>
+        <h1>Turn today's habit into a printed-feeling win.</h1>
+        <p class="intro">
+          Enter one habit, generate a receipt, and keep a day-by-day streak in
+          this browser.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="habit-form" class="habit-form" novalidate>
+          <label class="field-label" for="habit-name">Habit name</label>
+          <div class="input-row">
+            <input
+              id="habit-name"
+              name="habitName"
+              type="text"
+              maxlength="80"
+              placeholder="Drink water after lunch"
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Generate Receipt</button>
+          </div>
+          <p id="form-message" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <article
+          id="receipt-card"
+          class="receipt-card is-empty"
+          aria-live="polite"
+          aria-label="Habit receipt"
+        >
+          <div class="receipt-topper">
+            <span>TINY HABIT RECEIPT</span>
+            <span>LOCAL MODE</span>
+          </div>
+
+          <div class="receipt-body">
+            <div class="receipt-row">
+              <span>Habit</span>
+              <strong id="receipt-habit">Waiting for entry</strong>
+            </div>
+            <div class="receipt-row">
+              <span>Date</span>
+              <strong id="receipt-date">Today</strong>
+            </div>
+            <div class="receipt-row">
+              <span>Streak</span>
+              <strong id="receipt-streak">0 days</strong>
+            </div>
+          </div>
+
+          <p id="receipt-message" class="receipt-message">
+            Your next receipt will appear here.
+          </p>
+
+          <div class="receipt-footer">
+            <span>Stored in this browser</span>
+            <span id="storage-key-label">tinyHabitReceiptStore</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="streak.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
